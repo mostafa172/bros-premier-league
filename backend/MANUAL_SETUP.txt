@@ -1,0 +1,59 @@
+MANUAL DATABASE SETUP - Bros Premier League
+==========================================
+
+STEP 1: Create the .env file
+-----------------------------
+In the backend folder, create a file named ".env" with this content:
+
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/bros_premier_league
+PORT=3001
+NODE_ENV=development
+CORS_ORIGIN=http://localhost:5173
+
+(Replace YOUR_PASSWORD with your PostgreSQL password)
+
+
+STEP 2: Setup Database
+-----------------------
+Option A - Using pgAdmin (Recommended):
+1. Open pgAdmin from Windows Start menu
+2. Enter your master password
+3. Right-click "Databases" → Create → Database
+4. Name: bros_premier_league
+5. Click Save
+6. Click on bros_premier_league database
+7. Click "Query Tool" button (or Tools → Query Tool)
+8. Click "Open File" and select: backend/database/setup.sql
+9. Click "Execute" (or press F5)
+10. You should see success message!
+
+Option B - Using Command Line:
+1. Open Command Prompt as Administrator
+2. Navigate to PostgreSQL bin folder:
+   cd "C:\Program Files\PostgreSQL\16\bin"
+   (Change version number if different)
+3. Run:
+   psql -U postgres
+4. Enter your password
+5. Run:
+   CREATE DATABASE bros_premier_league;
+   \c bros_premier_league
+   \i 'C:\Users\77709\OneDrive - Bain\Documents\Personal\ps-league\backend\database\setup.sql'
+   \q
+
+
+STEP 3: Verify Database Setup
+------------------------------
+In pgAdmin Query Tool, run:
+SELECT * FROM players;
+
+You should see 9 players:
+- Zuki
+- Kalo
+- Trieka
+- Bomba
+- Bodda
+- Hadouta
+- 3ammeer
+- Bahro
+- Sasa

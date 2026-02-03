@@ -1,0 +1,31 @@
+# Backend Environment Variables
+
+## Local Development (.env file)
+
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/bros_premier_league
+PORT=3001
+NODE_ENV=development
+CORS_ORIGIN=http://localhost:5174
+
+
+## Production (Render Environment Variables)
+
+DATABASE_URL=postgresql://user:pass@ep-xxx.region.aws.neon.tech/neondb?sslmode=require
+PORT=10000
+NODE_ENV=production
+CORS_ORIGIN=https://your-app.vercel.app
+
+
+## Notes:
+
+- DATABASE_URL: 
+  - Local: Your PostgreSQL connection
+  - Production: Copy from NeonDB dashboard
+
+- CORS_ORIGIN:
+  - Local: Your frontend dev server port
+  - Production: Your Vercel deployment URL (no trailing slash)
+
+- PORT:
+  - Local: 3001 (or any available port)
+  - Production: 10000 (Render's default, or leave blank)

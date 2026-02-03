@@ -1,0 +1,31 @@
+{
+  "name": "bros-premier-league-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Bros Premier League - EA FC Tournament",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "players:list": "node scripts/list-players.js",
+    "players:add": "node scripts/add-player.js",
+    "fixtures:generate": "node scripts/generate-fixtures.js"
+  },
+  "keywords": [
+    "football",
+    "tournament",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "pg": "^8.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
